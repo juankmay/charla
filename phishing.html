@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Real vs Phishing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .email-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .email-header {
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        .legit {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .phishing {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        
+        .email-content {
+            padding: 25px;
+            background: white;
+        }
+        
+        .email-meta {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+        
+        .email-meta div {
+            margin-bottom: 8px;
+        }
+        
+        .email-meta strong {
+            display: inline-block;
+            width: 80px;
+            color: #495057;
+        }
+        
+        .email-body {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .email-body p {
+            margin-bottom: 15px;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            margin: 15px 0;
+            transition: transform 0.2s;
+        }
+        
+        .button:hover {
+            transform: scale(1.05);
+        }
+        
+        .button-legit {
+            background: #11998e;
+        }
+        
+        .button-phishing {
+            background: #eb3349;
+        }
+        
+        .warning-signs {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        
+        .warning-signs h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .warning-signs ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+        
+        .warning-signs li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight-red {
+            background: #ffebee;
+            padding: 2px 4px;
+            border-radius: 3px;
+            color: #c62828;
+            font-weight: bold;
+        }
+        
+        .footer-note {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            color: #666;
+        }
+        
+        @media (max-width: 968px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 Email Legítimo vs Phishing</h1>
+        
+        <div class="comparison">
+            <!-- EMAIL LEGÍTIMO -->
+            <div class="email-container">
+                <div class="email-header legit">
+                    ✅ EMAIL LEGÍTIMO
+                </div>
+                <div class="email-content">
+                    <div class="email-meta">
+                        <div><strong>De:</strong> notificaciones@amazon.es</div>
+                        <div><strong>Para:</strong> usuario@email.com</div>
+                        <div><strong>Asunto:</strong> Tu pedido ha sido enviado</div>
+                    </div>
+                    
+                    <div class="email-body">
+                        <p>Hola Juan,</p>
+                        
+                        <p>Tu pedido #123-4567890-1234567 ha sido enviado y llegará el <strong>jueves 21 de noviembre</strong>.</p>
+                        
+                        <p><strong>Detalles del envío:</strong><br>
+                        Transportista: Correos Express<br>
+                        Número de seguimiento: CP123456789ES</p>
+                        
+                        <a href="#" class="button button-legit">Rastrear pedido</a>
+                        
+                        <p style="margin-top: 20px;">Si tienes alguna pregunta, visita nuestro Centro de Ayuda.</p>
+                        
+                        <p style="color: #666; font-size: 0.9em; margin-top: 20px;">
+                            © 2025 Amazon.es, Inc. o sus afiliados<br>
+                            Este mensaje fue enviado desde una dirección de solo notificación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- EMAIL PHISHING -->
+            <div class="email-container">
+                <div class="email-header phishing">
+                    ⚠️ EMAIL PHISHING
+                </div>
+                <div class="email-content">
+                    <div class="email-meta">
+                        <div><strong>De:</strong> <span class="highlight-red">notificaciones@arnazon-security.com</span></div>
+                        <div><strong>Para:</strong> usuario@email.com</div>
+                        <div><strong>Asunto:</strong> <span class="highlight-red">¡URGENTE! Suspensión de cuenta</span></div>
+                    </div>
+                    
+                    <div class="email-body">
+                        <p><span class="highlight-red">Estimado cliente,</span></p>
+                        
+                        <p><span class="highlight-red">Hemos detectado actividad sospechosa en su cuenta.</span> Su cuenta será <strong>suspendida en 24 horas</strong> si no verifica su información inmediatamente.</p>
+                        
+                        <p><strong style="color: #d32f2f;">MOTIVO: Intento de acceso no autorizado desde IP: 192.168.1.1</strong></p>
+                        
+                        <p>Para evitar la suspensión, debe <span class="highlight-red">verificar su identidad ahora</span>:</p>
+                        
+                        <a href="#" class="button button-phishing">VERIFICAR CUENTA AHORA</a>
+                        
+                        <p style="margin-top: 20px; font-size: 0.9em;">
+                            Si no verifica en las próximas 24 horas, <strong>perderá el acceso permanentemente</strong>.
+                        </p>
+                        
+                        <p style="color: #666; font-size: 0.8em; margin-top: 20px;">
+                            Departamento de Seguridad Amazon<br>
+                            <span class="highlight-red">support-security@arnazon-security.com</span>
+                        </p>
+                    </div>
+                    
+                    <div class="warning-signs">
+                        <h3>🚨 Señales de Phishing:</h3>
+                        <ul>
+                            <li>Dominio sospechoso: "arnazon" en lugar de "amazon"</li>
+                            <li>Urgencia extrema y amenazas</li>
+                            <li>Saludo genérico ("Estimado cliente")</li>
+                            <li>Errores de ortografía y gramática</li>
+                            <li>Solicita verificación inmediata</li>
+                            <li>URL del botón probablemente falsa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-note">
+            <h3 style="margin-bottom: 15px; color: #333;">💡 Consejos para identificar Phishing:</h3>
+            <p><strong>Verifica siempre el dominio del remitente</strong> • No hagas clic en enlaces sospechosos • Las empresas legítimas nunca piden información sensible por email • Ante la duda, accede directamente a la web oficial</p>
+        </div>
+    </div>
+</body>
+</html>
